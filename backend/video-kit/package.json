@@ -1,0 +1,24 @@
+{
+  "name": "damonix-video-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Branded Remotion starter kit used by the Damonix video agent",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Promo out/promo.mp4",
+    "typecheck": "tsc --noEmit",
+    "check:quality": "node scripts/check-quality.js"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.546",
+    "@remotion/google-fonts": "4.0.546",
+    "@remotion/install-whisper-cpp": "4.0.546",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.546"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "typescript": "5.9.3"
+  }
+}

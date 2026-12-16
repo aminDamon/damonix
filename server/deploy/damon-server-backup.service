@@ -1,0 +1,21 @@
+[Unit]
+Description=Damon server DB backup (SQLite online backup, keep last 14)
+After=damon-server.service
+
+[Service]
+Type=oneshot
+User=damon
+Group=damon
+UMask=0077
+WorkingDirectory=/opt/damon-server
+EnvironmentFile=/etc/damon-server/env
+Environment=DAMON_SERVER_BACKUP_DIR=/var/backups/damon-server
+ExecStart=/opt/damon-server/runtime/bin/node /opt/damon-server/scripts/backup-db.js
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+# /var/lib/damon-server must stay writable: opening the WAL DB creates -shm even for a read-only reader.
+ReadWritePaths=/var/backups/damon-server /var/lib/damon-server
+RestrictAddressFamilies=AF_UNIX

@@ -1,0 +1,6 @@
+{
+  "_comment": "Optional per-domain overrides. content = CSS-like selectors (tag, #id, .class, tag.class) tried in order for the main container; remove = extra selectors to drop. Generic heuristics are used when a domain has no rule or the rule matches nothing, so a stale rule only costs quality, never breaks extraction.",
+  "wikipedia.org": { "content": ["#mw-content-text", "#bodyContent"], "remove": [".infobox", ".navbox", ".reflist", ".mw-editsection", ".toc", ".hatnote", ".metadata"] },
+  "medium.com": { "content": ["article"], "remove": [] },
+  "github.com": { "content": ["article.markdown-body", ".markdown-body"], "remove": [] }
+}

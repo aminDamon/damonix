@@ -1,0 +1,49 @@
+dist
+node_modules
+src/renderer/dist
+__pycache__/
+*.pyc
+server/data/
+src/main/preload.bundle.js
+tools/ffmpeg/
+backend/video-kit/out/
+backend/video-kit/whisper.cpp/
+backend/video-kit/whisper-input-*.wav
+dev.log
+shot/
+.claude/settings.json
+.claude/
+dev.log
+*.local.json
+.env
+.env.*
+
+damon.env
+
+# Shareable environment templates
+!.env.example
+!.env.sample
+!.env.template
+!.env.*.example
+!.env.*.sample
+!.env.*.template
+
+# Local package caches and generated output
+/.npm/_cacache/
+/.npm/_logs/
+/backend/scraper/.venv/
+/marketing/videos/_kit/out/
+
+# Test artifacts and logs
+/coverage/
+/server/coverage/
+/fakecodex-??????/
+/.playwright-mcp/
+/out.log
+npm-debug.log*
+
+# Local agent workspaces and configuration
+/.ai-assistant/
+/landing/.ai-assistant/
+/.repo-steward/
+/damonix-mcp-playwright.json

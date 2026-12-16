@@ -1,0 +1,14 @@
+{
+  "name": "Damonix",
+  "short_name": "Damonix",
+  "description": "Damonix mobile companion",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080808",
+  "theme_color": "#080808",
+  "icons": [
+    { "src": "./icon-256.png", "sizes": "256x256", "type": "image/png", "purpose": "any" }
+  ]
+}

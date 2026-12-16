@@ -1,0 +1,22 @@
+{
+  "_comment": "Founder mode 3D avatar templates. aminDamon builds every employee from these fixed options (founder-store.js validates; src/renderer/lib/founderAvatars.js turns them into an AgentDesk look). Colours are hex; keys are the only accepted values.",
+  "templates": {
+    "engineer":   { "label": "Engineer (hoodie, headphones, two screens)", "style": "messy", "hood": true, "headphones": true, "monitors": 2, "pose": "typing", "lean": 0.05, "build": [1, 1], "outfit": "#1c2f6b", "pants": "#14161d" },
+    "architect":  { "label": "Architect / planner (bob hair, sketching)", "style": "bob", "monitors": 1, "pose": "sketching", "lean": 0.13, "build": [1, 1], "outfit": "#124c57", "pants": "#1a2230" },
+    "analyst":    { "label": "Analyst (arms crossed, three screens)", "style": "slick", "crossed": true, "monitors": 3, "pose": "crossed", "lean": 0, "build": [1, 1], "outfit": "#3b1a78", "pants": "#17141f" },
+    "reviewer":   { "label": "Reviewer / QA (glasses, careful)", "style": "short", "glasses": true, "monitors": 2, "pose": "typing", "lean": -0.02, "build": [1, 1], "outfit": "#0f3d2e", "pants": "#141a17" },
+    "security":   { "label": "Security (broad, earpiece, striped)", "style": "short", "earpiece": true, "stripes": true, "monitors": 2, "pose": "guard", "lean": -0.04, "build": [1.2, 1.12], "outfit": "#1b1d27", "pants": "#101117" },
+    "writer":     { "label": "Writer / docs (bun, glasses, tie)", "style": "bun", "glasses": true, "tie": true, "monitors": 1, "pose": "typing", "lean": -0.02, "build": [0.94, 0.95], "outfit": "#7a3d0c", "pants": "#2a211c" },
+    "creative":   { "label": "Designer / creative (beanie, leaning in)", "style": "beanie", "monitors": 2, "pose": "sketching", "lean": 0.2, "build": [0.96, 0.96], "outfit": "#80194a", "pants": "#1c1c28" },
+    "marketer":   { "label": "Marketer / growth (bob, bright outfit)", "style": "bob", "monitors": 2, "pose": "typing", "lean": 0.08, "build": [0.97, 0.98], "outfit": "#86198f", "pants": "#1f1a26" },
+    "researcher": { "label": "Researcher (glasses, three screens)", "style": "bob", "glasses": true, "monitors": 3, "pose": "typing", "lean": 0.06, "build": [0.97, 0.98], "outfit": "#0d4a36", "pants": "#14201b" },
+    "operator":   { "label": "Ops / DevOps (headphones, earpiece)", "style": "short", "headphones": true, "earpiece": true, "monitors": 3, "pose": "typing", "lean": 0.04, "build": [1.05, 1.02], "outfit": "#334155", "pants": "#111827" },
+    "manager":    { "label": "Manager / lead (swept hair, tie)", "style": "swept", "tie": true, "monitors": 1, "pose": "sketching", "lean": -0.03, "build": [1.03, 1.05], "outfit": "#3f3a33", "pants": "#17120a" },
+    "support":    { "label": "Support / helper (friendly, one screen)", "style": "bob", "headphones": true, "monitors": 1, "pose": "typing", "lean": 0.04, "build": [0.97, 0.98], "outfit": "#0e7490", "pants": "#17202a" }
+  },
+  "skins": { "porcelain": "#f3d2b8", "light": "#f0c7a5", "medium": "#d9a37e", "olive": "#c69a6d", "tan": "#c68e68", "brown": "#9a6a4a", "deep": "#6e4a33" },
+  "hairColors": { "black": "#14131a", "dark": "#2b2f3a", "brown": "#5b3a29", "auburn": "#7a4a1d", "blonde": "#c9a25a", "red": "#8a3b1f", "gray": "#8d8d8d", "white": "#e5e5e5", "blue": "#2b4a8a", "purple": "#5b2a86", "pink": "#a8436d", "green": "#2f6b4f" },
+  "hairStyles": ["short", "messy", "bob", "bun", "slick", "beanie", "swept"],
+  "outfits": { "navy": "#1c2f6b", "teal": "#124c57", "purple": "#3b1a78", "green": "#0f3d2e", "charcoal": "#1b1d27", "rust": "#7a3d0c", "berry": "#80194a", "magenta": "#86198f", "forest": "#0d4a36", "slate": "#334155", "taupe": "#3f3a33", "cyan": "#0e7490", "crimson": "#9f1239", "gold": "#a16207", "white": "#d6d3c8" },
+  "accessories": ["glasses", "headphones", "hood", "tie", "earpiece", "stripes"]
+}

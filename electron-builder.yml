@@ -1,0 +1,64 @@
+# NOTE: appId intentionally NOT renamed (com.damoncorp.damonagent): it keys the NSIS install GUID / registry entry, so
+# changing it would stop the installer and auto-updater from upgrading existing installs in place.
+appId: com.damoncorp.damonagent
+productName: Damonix
+copyright: Damonix
+afterPack: scripts/verify-app-asar.js
+
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: build/icons/icon.ico
+  # The subfolder places the exe at dist/win/<version>/ (the server upload path). electron-builder still writes only the basename
+  # into latest.yml, so `npm run build` runs scripts/fix-latest-yml.js afterwards to prefix url/path with win/<version>/.
+  artifactName: win/${version}/Damonix-Setup-${version}.exe
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  allowElevation: true
+  installerIcon: build/icons/icon.ico
+  uninstallerIcon: build/icons/icon.ico
+  installerHeaderIcon: build/icons/icon.ico
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Damonix
+  runAfterFinish: true
+
+# Auto-update feed (electron-updater, src/main/auto-update.js). Self-hosted static feed (no GitHub Releases):
+# `electron-builder --publish always` uploads the installer + latest.yml/app-update.yml to DAMON_UPDATE_URL.
+# Set DAMON_UPDATE_URL before building — e.g. https://updates.example.com/damonix/prod for production builds
+# and https://updates.example.com/damonix/dev (or a local path) for dev/staging builds. There is NO fallback:
+# electron-builder leaves `url` empty if the var is unset. `scripts/check-update-url.js` (run via the `prebuild`
+# npm script, wired into `build`/`build:publish`) fails the build before packaging if DAMON_UPDATE_URL is unset.
+# [FREE-BUILD] Auto-update feed turned off (no server). To restore, uncomment and build with `npm run build`.
+# publish:
+#   provider: generic
+#   url: ${env.DAMON_UPDATE_URL}
+#   channel: latest
+
+directories:
+  output: dist
+  buildResources: build
+
+files:
+  - src/main/**/*
+  - src/shared/**/*
+  - src/renderer/dist/**/*
+  - package.json
+
+extraResources:
+  - from: backend
+    to: backend
+    filter:
+      - "**/*.py"
+      - "**/*.json"
+      - "**/*.js"
+      - "**/*.ts"
+      - "**/*.tsx"
+      - "**/.kit-version"
+      - "skills/**/SKILL.md"
+      - "!video-kit/whisper.cpp/**"
+      - "!video-kit/node_modules/**"
+      - "!video-kit/out/**"

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Website
+    url: https://damonix-site-beta.vercel.app/
+    about: Product overview and download.
