@@ -126,26 +126,9 @@ Also included: 2D and 3D "studio floor" views, skill and MCP installs with your 
 
 ## ⚙️ How it works
 
-```mermaid
-flowchart LR
-    U([You]) -->|prompt| O[aminDamon<br/>orchestrator]
-    O -->|route| F[flow · plan]
-    O -->|route| C[coding]
-    C -->|CHANGES:| R[reviewer]
-    R -->|APPROVE / CHANGES_REQUESTED| O
-    C -->|CHANGES:| D[docs]
-    O -->|route| X[testing · security · analyze · seo · marketing · …]
-    O -->|answer| U
-
-    subgraph Your machine
-      O
-      F
-      C
-      R
-      D
-      X
-    end
-```
+<div align="center">
+<img src="docs/assets/how-it-works.png" alt="Your prompt goes to the orchestrator, which routes work to planning, coding, testing and other agents on your machine; code changes go to a reviewer and docs agent" width="920" />
+</div>
 
 - Each agent is a **persistent Claude Code / Codex CLI process** that speaks newline-delimited JSON (`stream-json`) over stdin/stdout.
 - Agents never talk to each other directly. Every hand-off goes through the orchestrator, so passes are counted and gated.

@@ -1,0 +1,18 @@
+flowchart LR
+    U([You]) -->|prompt| O[aminDamon<br/>orchestrator]
+    O -->|route| F[flow · plan]
+    O -->|route| C[coding]
+    C -->|CHANGES:| R[reviewer]
+    R -->|APPROVE / CHANGES_REQUESTED| O
+    C -->|CHANGES:| D[docs]
+    O -->|route| X[testing · security · analyze · seo · marketing · …]
+    O -->|answer| U
+
+    subgraph Your machine
+      O
+      F
+      C
+      R
+      D
+      X
+    end
