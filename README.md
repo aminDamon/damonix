@@ -36,6 +36,13 @@ Pick a project folder, give one prompt. An orchestrator routes the work to speci
 |---|---|---|
 | Windows 10/11 (x64) | `Damonix-Setup-1.0.0.exe` | **[Download from Releases →](https://github.com/aminDamon/damonix/releases/latest)** |
 
+**Or install from PowerShell** (downloads the latest installer and starts it):
+
+```powershell
+$a = (irm https://api.github.com/repos/aminDamon/damonix/releases/latest).assets | ? name -like '*.exe'
+iwr $a.browser_download_url -OutFile "$env:TEMP\$($a.name)"; & "$env:TEMP\$($a.name)"
+```
+
 > [!NOTE]
 > The installer is not code-signed yet, so Windows SmartScreen may show a warning on first launch. Click **More info → Run anyway**. You can build the exact same installer from this source yourself (see [Build from source](#-build-from-source)).
 
